@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Библия — ИИ Помощник</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: #0d1612;
+      color: #f0f5f2;
+      height: 100dvh;
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      padding: 12px 14px;
+      background: #13221c;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      color: #f3e2a9;
+    }
+    select {
+      background: #0c1713;
+      color: #f0f5f2;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 12px;
+      outline: none;
+      max-width: 210px;
+    }
+    .quick-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #101d18;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      flex-shrink: 0;
+    }
+    .q-btn {
+      background: #183026;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: #f6e9be;
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .q-btn:active { transform: scale(0.98); }
+    .options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 14px;
+      background: #0f1a15;
+      font-size: 12px;
+      color: #b7cfc4;
+      flex-shrink: 0;
+    }
+    .web-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    #chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      padding: 11px 13px;
+      border-radius: 14px;
+      max-width: 88%;
+      font-size: 14px;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: #1e4d3a;
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: #16261f;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      color: #eef5f1;
+      border-bottom-left-radius: 4px;
+    }
+    .msg img {
+      max-width: 100%;
+      max-height: 200px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .composer-wrap {
+      background: #13221c;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 8px 10px 12px;
+      flex-shrink: 0;
+    }
+    .preview {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 0 4px 8px;
+      font-size: 12px;
+      color: #d7e8df;
+    }
+    .preview.show { display: flex; }
+    .preview img {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .composer {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: #0c1713;
+      color: #f3e2a9;
+      font-size: 17px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .icon-btn.recording {
+      background: #7f1d1d;
+      border-color: #f87171;
+      color: #fff;
+    }
+    input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      background: #0c1713;
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+      outline: none;
+    }
+    .send-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #d4af37, #b58d24);
+      color: #0d1612;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .hidden-input { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">📖 Библия AI</div>
+    <select id="translationSelect" onchange="onTranslationChange()">
+      <option value="Русский Синодальный">Русский (Синодальный)</option>
+      <option value="Новый русский перевод (NRT)">Русский (Новый современный)</option>
+      <option value="Український (Огієнко / сучасний)">Українська</option>
+      <option value="English (ESV / KJV)">English</option>
+      <option value="Арамейский (Пешитта)">Արամ./Aramaic (Peshitta)</option>
+    </select>
+  </header>
+
+  <div class="quick-bar">
+    <button class="q-btn" onclick="quickAsk('prayer')">🙏 Составить молитву</button>
+    <button class="q-btn" onclick="quickAsk('daily')">📖 Слово на каждый день</button>
+  </div>
+
+  <div class="options-row">
+    <span id="statusText">Gemma 4 (31B + 26B резерв)</span>
+    <label class="web-toggle">
+      <input type="checkbox" id="webSearchCheck" checked />
+      🌐 Поиск в сети
+    </label>
+  </div>
+
+  <div id="chat">
+    <div class="msg bot">Мир тебе! Выбери перевод сверху, нажми быструю кнопку или напиши, продиктуй голосом или отправь фото со стихом — я отвечу на твоём языке.</div>
+  </div>
+
+  <div class="composer-wrap">
+    <div class="preview" id="previewBar">
+      <img id="previewImg" alt="preview" />
+      <span id="previewName">Фото прикреплено</span>
+      <button type="button" onclick="clearPhoto()" style="margin-left:auto;background:none;border:none;color:#f87171;font-size:16px;cursor:pointer;">✕</button>
+    </div>
+    <div class="composer">
+    <input type="file" id="photoInput" class="hidden-input" accept="image/*" onchange="onPhotoSelect(event)" />
+      <button type="button" class="icon-btn" onclick="document.getElementById('photoInput').click()" title="Прикрепить фото">📎</button>
+      <button type="button" class="icon-btn" id="micBtn" onclick="toggleVoice()" title="Голосовой ввод">🎤</button>
+      <input type="text" id="msgInput" placeholder="Задай вопрос или продиктуй..." onkeydown="if(event.key==='Enter') sendMessage()" />
+      <button type="button" class="send-btn" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+  <script>
+     const WORKER_URL = "https://old-bonus-d1c5.klgeka19.workers.dev";
+
+    let attachedImage = null;
+    let recognition = null;
+    let isRecording = false;
+
+    function addMsg(role, text, imgSrc = null) {
+      const chat = document.getElementById("chat");
+      const div = document.createElement("div");
+      div.className = "msg " + role;
+      if (imgSrc) {
+        const img = document.createElement("img");
+        img.src = imgSrc;
+        div.appendChild(img);
+      }
+      const span = document.createElement("span");
+      span.innerText = text;
+      div.appendChild(span);
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+      return span;
+    }
+
+    function onTranslationChange() {
+      const val = document.getElementById("translationSelect").value;
+      document.getElementById("statusText").innerText = "Перевод: " + val;
+    }
+
+    function quickAsk(type) {
+      const translation = document.getElementById("translationSelect").value;
+      if (type === "prayer") {
+        sendMessage(`Помоги составить искреннюю личную молитву (укажи в конце подходящий стих из перевода: ${translation}).`);
+      } else if (type === "daily") {
+        sendMessage(`Дай ободряющее Слово на каждый день: один точный стих из перевода "${translation}" и короткое тёплое размышление.`);
+      }
+    }
+
+    function onPhotoSelect(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 720;
+          let w = img.width, h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w >= h) { h = Math.round(h * maxSide / w); w = maxSide; }
+            else { w = Math.round(w * maxSide / h); h = maxSide; }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          attachedImage = canvas.toDataURL("image/jpeg", 0.78);
+          document.getElementById("previewImg").src = attachedImage;
+          document.getElementById("previewName").innerText = file.name || "Фото готово";
+          document.getElementById("previewBar").classList.add("show");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    }
+
+    function clearPhoto() {
+      attachedImage = null;
+      document.getElementById("previewBar").classList.remove("show");
+    }
+
+    function toggleVoice() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("Голосовой ввод не поддерживается в этом браузере. Попробуй Chrome.");
+        return;
+      }
+      const btn = document.getElementById("micBtn");
+      if (isRecording && recognition) {
+        recognition.stop();
+        return;
+      }
+      recognition = new SpeechRecognition();
+      recognition.interimResults = false;
+      recognition.lang = navigator.language || "ru-RU";
+      recognition.onstart = () => {
+        isRecording = true;
+        btn.classList.add("recording");
+      };
+      recognition.onend = () => {
+        isRecording = false;
+        btn.classList.remove("recording");
+      };
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        const input = document.getElementById("msgInput");
+        input.value = (input.value ? input.value + " " : "") + transcript;
+      };
+      recognition.start();
+    }
+
+    async function sendMessage(presetText = null) {
+      const input = document.getElementById("msgInput");
+      const text = (presetText ?? input.value).trim();
+      const image = attachedImage;
+
+      if (!text && !image) return;
+      if (presetText === null) input.value = "";
+      clearPhoto();
+
+      addMsg("user", text || "📷 Фото", image);
+      const botSpan = addMsg("bot", "⏳ Думаю...");
+
+      const translation = document.getElementById("translationSelect").value;
+      const useWebSearch = document.getElementById("webSearchCheck").checked;
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            text,
+            image,
+            translation,
+            useWebSearch
+          })
+        });
+        const data = await res.json();
+        botSpan.innerText = data.reply || "Пустой ответ.";
+      } catch (err) {
+        botSpan.innerText = "⚠️ Ошибка связи с Cloudflare Worker. Проверь WORKER_URL.";
+      }
+      document.getElementById("chat").scrollTop = document.getElementById("chat").scrollHeight;
+    }
+  </script>
+</body>
+</html>
