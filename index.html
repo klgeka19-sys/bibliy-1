@@ -10,7 +10,7 @@
       background: #0d1612;
       color: #f0f5f2;
       height: 100dvh;
-      max-width: 520px;
+      max-width: 560px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -18,155 +18,128 @@
     }
     header {
       padding: 12px 14px;
-      background: #13221c;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      background: #121f19;
+      border-bottom: 1px solid #263b31;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+      gap: 10px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 16px;
-      color: #f3e2a9;
-    }
+    .brand { font-size: 16px; font-weight: 700; color: #f6e05e; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
     select {
-      background: #0c1713;
+      background: #1a2c24;
       color: #f0f5f2;
-      border: 1px solid rgba(212, 175, 55, 0.4);
+      border: 1px solid #385749;
       border-radius: 10px;
-      padding: 7px 9px;
-      font-size: 12px;
+      padding: 7px 10px;
+      font-size: 13px;
       outline: none;
-      max-width: 210px;
     }
     .quick-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: flex;
       gap: 8px;
-      padding: 10px 12px;
-      background: #101d18;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      flex-shrink: 0;
+      padding: 10px 12px 6px;
+      background: #0f1a15;
     }
-    .q-btn {
-      background: #183026;
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      color: #f6e9be;
+    .quick-btn {
+      flex: 1;
+      background: #1a2c24;
+      color: #e6f0ea;
+      border: 1px solid #2f4a3d;
       border-radius: 12px;
-      padding: 10px 8px;
-      font-size: 13px;
+      padding: 9px 8px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
-    .q-btn:active { transform: scale(0.98); }
-    .options-row {
+    .quick-btn.bible-btn {
+      background: #2b3a1f;
+      border-color: #d69e2e;
+      color: #fef08a;
+    }
+    .sub-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 14px;
-      background: #0f1a15;
+      padding: 4px 14px 8px;
       font-size: 12px;
-      color: #b7cfc4;
-      flex-shrink: 0;
+      color: #9ab3a6;
+      background: #0f1a15;
+      border-bottom: 1px solid #1e3028;
     }
-    .web-toggle {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-    }
+    .web-toggle { display: flex; align-items: center; gap: 6px; cursor: pointer; }
     #chat {
       flex: 1;
       overflow-y: auto;
-      padding: 12px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
     .msg {
-      padding: 11px 13px;
-      border-radius: 14px;
       max-width: 88%;
-      font-size: 14px;
+      padding: 10px 13px;
+      border-radius: 14px;
       line-height: 1.48;
+      font-size: 14.5px;
       white-space: pre-wrap;
-      word-break: break-word;
+      word-wrap: break-word;
     }
     .msg.user {
       align-self: flex-end;
       background: #1e4d3a;
-      color: #fff;
+      border: 1px solid #2d6e53;
       border-bottom-right-radius: 4px;
     }
     .msg.bot {
       align-self: flex-start;
-      background: #16261f;
-      border: 1px solid rgba(212, 175, 55, 0.2);
-      color: #eef5f1;
+      background: #16241d;
+      border: 1px solid #263d32;
       border-bottom-left-radius: 4px;
     }
     .msg img {
       max-width: 100%;
-      max-height: 200px;
       border-radius: 10px;
       margin-bottom: 6px;
       display: block;
     }
     .composer-wrap {
-      background: #13221c;
-      border-top: 1px solid rgba(212, 175, 55, 0.25);
-      padding: 8px 10px 12px;
-      flex-shrink: 0;
+      background: #121f19;
+      border-top: 1px solid #263b31;
+      padding: 8px 10px 10px;
     }
-    .preview {
+    #previewBar {
       display: none;
       align-items: center;
       gap: 8px;
-      padding: 0 4px 8px;
+      padding: 6px 8px;
+      margin-bottom: 6px;
+      background: #1a2c24;
+      border-radius: 10px;
       font-size: 12px;
-      color: #d7e8df;
     }
-    .preview.show { display: flex; }
-    .preview img {
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      object-fit: cover;
-    }
-    .composer {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    #previewImg { width: 34px; height: 34px; object-fit: cover; border-radius: 6px; }
+    .composer { display: flex; align-items: center; gap: 6px; }
+    .hidden-input { display: none; }
     .icon-btn {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      background: #0c1713;
-      color: #f3e2a9;
+      border: 1px solid #2f4a3d;
+      background: #1a2c24;
+      color: #f0f5f2;
       font-size: 17px;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .icon-btn.recording {
-      background: #7f1d1d;
-      border-color: #f87171;
-      color: #fff;
-    }
-    input[type="text"] {
+    .icon-btn.recording { background: #9b2c2c; border-color: #f56565; }
+    #msgInput {
       flex: 1;
-      min-width: 0;
-      background: #0c1713;
-      border: 1px solid rgba(255,255,255,0.14);
-      color: #fff;
-      padding: 10px 12px;
+      background: #0d1612;
+      color: #f0f5f2;
+      border: 1px solid #2f4a3d;
       border-radius: 20px;
+      padding: 10px 14px;
       font-size: 14px;
       outline: none;
     }
@@ -175,53 +148,134 @@
       height: 40px;
       border-radius: 50%;
       border: none;
-      background: linear-gradient(135deg, #d4af37, #b58d24);
-      color: #0d1612;
-      font-weight: 800;
-      font-size: 16px;
+      background: #d69e2e;
+      color: #111;
+      font-size: 17px;
+      font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .hidden-input { display: none; }
+
+    /* Встроенная читалка Библии */
+    #bibleModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #0d1612;
+      z-index: 100;
+      flex-direction: column;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    #bibleModal.open { display: flex; }
+    .bible-header {
+      padding: 12px 14px;
+      background: #121f19;
+      border-bottom: 1px solid #263b31;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bible-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      background: #0f1a15;
+      border-bottom: 1px solid #1e3028;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid #2f4a3d;
+      background: #16241d;
+      color: #c9d9d0;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #1e4d3a;
+      border-color: #d69e2e;
+      color: #fef08a;
+    }
+    .bible-selectors {
+      display: flex;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #0f1a15;
+      border-bottom: 1px solid #263b31;
+    }
+    .bible-selectors select { flex: 1; }
+    #bibleContent {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 14px;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+    .verse-row { margin-bottom: 10px; }
+    .verse-num { color: #d69e2e; font-weight: 700; font-size: 12.5px; margin-right: 5px; }
+    .bible-footer {
+      padding: 10px 12px;
+      background: #121f19;
+      border-top: 1px solid #263b31;
+      display: flex;
+      gap: 8px;
+    }
+    .ask-chapter-btn {
+      flex: 1;
+      padding: 11px;
+      border-radius: 12px;
+      border: none;
+      background: #d69e2e;
+      color: #111;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">📖 Библия AI</div>
     <select id="translationSelect" onchange="onTranslationChange()">
-      <option value="Русский Синодальный">Русский (Синодальный)</option>
-      <option value="Новый русский перевод (NRT)">Русский (Новый современный)</option>
-      <option value="Український (Огієнко / сучасний)">Українська</option>
-      <option value="English (ESV / KJV)">English</option>
-      <option value="Арамейский (Пешитта)">Արամ./Aramaic (Peshitta)</option>
+      <option value="SYNODAL">Русский (Синодальный)</option>
+      <option value="NRT">Русский (Новый перевод NRT)</option>
+      <option value="UKR">Українська (Огієнко)</option>
+      <option value="KJV">English (KJV)</option>
+      <option value="ESV">English (ESV)</option>
+      <option value="PES">Арамейский (Пешитта)</option>
     </select>
   </header>
 
   <div class="quick-bar">
-    <button class="q-btn" onclick="quickAsk('prayer')">🙏 Составить молитву</button>
-    <button class="q-btn" onclick="quickAsk('daily')">📖 Слово на каждый день</button>
+    <button type="button" class="quick-btn bible-btn" onclick="openBible()">📖 Читать Библию</button>
+    <button type="button" class="quick-btn" onclick="quickAsk('prayer')">🙏 Молитва</button>
+    <button type="button" class="quick-btn" onclick="quickAsk('daily')">✨ Слово дня</button>
   </div>
 
-  <div class="options-row">
-    <span id="statusText">Gemma 4 (31B + 26B резерв)</span>
+  <div class="sub-bar">
+    <span>Nemotron 3.5 VL + Ultra 550B</span>
     <label class="web-toggle">
-      <input type="checkbox" id="webSearchCheck" checked />
-      🌐 Поиск в сети
+      <input type="checkbox" id="webSearch" />
+      <span>🌐 Поиск в сети</span>
     </label>
   </div>
 
   <div id="chat">
-    <div class="msg bot">Мир тебе! Выбери перевод сверху, нажми быструю кнопку или напиши, продиктуй голосом или отправь фото со стихом — я отвечу на твоём языке.</div>
+    <div class="msg bot">Мир тебе! Выбери перевод сверху, нажми <b>«📖 Читать Библию»</b> чтобы открыть Ветхий или Новый Завет, или задай вопрос голосом, текстом или фото.</div>
   </div>
 
   <div class="composer-wrap">
-    <div class="preview" id="previewBar">
+    <div id="previewBar">
       <img id="previewImg" alt="preview" />
       <span id="previewName">Фото прикреплено</span>
       <button type="button" onclick="clearPhoto()" style="margin-left:auto;background:none;border:none;color:#f87171;font-size:16px;cursor:pointer;">✕</button>
     </div>
     <div class="composer">
-    <input type="file" id="photoInput" class="hidden-input" accept="image/*" onchange="onPhotoSelect(event)" />
+      <input type="file" id="photoInput" class="hidden-input" accept="image/*" onchange="onPhotoSelect(event)" />
       <button type="button" class="icon-btn" onclick="document.getElementById('photoInput').click()" title="Прикрепить фото">📎</button>
       <button type="button" class="icon-btn" id="micBtn" onclick="toggleVoice()" title="Голосовой ввод">🎤</button>
       <input type="text" id="msgInput" placeholder="Задай вопрос или продиктуй..." onkeydown="if(event.key==='Enter') sendMessage()" />
@@ -229,139 +283,306 @@
     </div>
   </div>
 
+  <!-- Окно встроенной читалки Библии -->
+  <div id="bibleModal">
+    <div class="bible-header">
+      <div class="brand">📖 Библия</div>
+      <select id="bibleTranslationMirror" onchange="syncTranslation(this.value)">
+        <option value="SYNODAL">Русский (Синодальный)</option>
+        <option value="NRT">Русский (NRT)</option>
+        <option value="UKR">Українська (Огієнко)</option>
+        <option value="KJV">English (KJV)</option>
+        <option value="ESV">English (ESV)</option>
+        <option value="PES">Арамейский (Пешитта)</option>
+      </select>
+      <button type="button" class="icon-btn" onclick="closeBible()" title="Закрыть">✕</button>
+    </div>
+
+    <div class="bible-tabs">
+      <button type="button" class="tab-btn active" id="tabOT" onclick="switchTestament('OT')">Ветхий Завет (39)</button>
+      <button type="button" class="tab-btn" id="tabNT" onclick="switchTestament('NT')">Новый Завет (27)</button>
+    </div>
+
+    <div class="bible-selectors">
+      <select id="bookSelect" onchange="onBookChange()"></select>
+      <select id="chapterSelect" style="max-width:110px;" onchange="loadChapter()"></select>
+    </div>
+
+    <div id="bibleContent">Загрузка...</div>
+
+    <div class="bible-footer">
+      <button type="button" class="quick-btn" onclick="changeChapter(-1)">◀ Пред.</button>
+      <button type="button" class="ask-chapter-btn" onclick="askAboutChapter()">Спросить ИИ о главе</button>
+      <button type="button" class="quick-btn" onclick="changeChapter(1)">След. ▶</button>
+    </div>
+  </div>
+
   <script>
-     const WORKER_URL = "https://old-bonus-d1c5.klgeka19.workers.dev";
+    const WORKER_URL = "https://old-bonus-d1c5.klgeka19.workers.dev";
+
+    // Соответствие переводов для bolls.life API
+    const BOLLS_TRANSLATIONS = {
+      SYNODAL: "SYNODAL",
+      NRT: "NRT",
+      UKR: "UBIO",
+      KJV: "KJV",
+      ESV: "ESV",
+      PES: "PES",
+    };
+
+    const OT_BOOKS = [
+      [1, "Бытие", 50], [2, "Исход", 40], [3, "Левит", 27], [4, "Числа", 36], [5, "Второзаконие", 34],
+      [6, "Иисус Навин", 24], [7, "Судьи", 21], [8, "Руфь", 4], [9, "1 Царств", 31], [10, "2 Царств", 24],
+      [11, "3 Царств", 22], [12, "4 Царств", 25], [13, "1 Паралипоменон", 29], [14, "2 Паралипоменон", 36],
+      [15, "Ездра", 10], [16, "Неемия", 13], [17, "Есфирь", 10], [18, "Иов", 42], [19, "Псалтирь", 150],
+      [20, "Притчи", 31], [21, "Екклесиаст", 12], [22, "Песнь Песней", 8], [23, "Исаия", 66],
+      [24, "Иеремия", 52], [25, "Плач Иеремии", 5], [26, "Иезекииль", 48], [27, "Даниил", 12],
+      [28, "Осия", 14], [29, "Иоиль", 3], [30, "Амос", 9], [31, "Авдий", 1], [32, "Иона", 4],
+      [33, "Михей", 7], [34, "Наум", 3], [35, "Аввакум", 3], [36, "Софония", 3], [37, "Аггей", 2],
+      [38, "Захария", 14], [39, "Малахия", 4]
+    ];
+
+    const NT_BOOKS = [
+      [40, "От Матфея", 28], [41, "От Марка", 16], [42, "От Луки", 24], [43, "От Иоанна", 21],
+      [44, "Деяния", 28], [45, "К Римлянам", 16], [46, "1 Коринфянам", 16], [47, "2 Коринфянам", 13],
+      [48, "К Галатам", 6], [49, "К Ефесянам", 6], [50, "К Филиппийцам", 4], [51, "К Колоссянам", 4],
+      [52, "1 Фессалоникийцам", 5], [53, "2 Фессалоникийцам", 3], [54, "1 Тимофею", 6],
+      [55, "2 Тимофею", 4], [56, "К Титу", 3], [57, "К Филимону", 1], [58, "К Евреям", 13],
+      [59, "Иакова", 5], [60, "1 Петра", 5], [61, "2 Петра", 3], [62, "1 Иоанна", 5],
+      [63, "2 Иоанна", 1], [64, "3 Иоанна", 1], [65, "Иуды", 1], [66, "Откровение", 22]
+    ];
 
     let attachedImage = null;
     let recognition = null;
     let isRecording = false;
+    let currentTestament = "OT";
+    let currentChapterText = "";
+    let currentChapterRef = "";
 
     function addMsg(role, text, imgSrc = null) {
       const chat = document.getElementById("chat");
       const div = document.createElement("div");
-      div.className = "msg " + role;
+      div.className = `msg ${role}`;
       if (imgSrc) {
         const img = document.createElement("img");
         img.src = imgSrc;
         div.appendChild(img);
       }
       const span = document.createElement("span");
-      span.innerText = text;
+      span.textContent = text;
       div.appendChild(span);
       chat.appendChild(div);
       chat.scrollTop = chat.scrollHeight;
-      return span;
+      return div;
     }
 
-    function onTranslationChange() {
-      const val = document.getElementById("translationSelect").value;
-      document.getElementById("statusText").innerText = "Перевод: " + val;
-    }
-
-    function quickAsk(type) {
-      const translation = document.getElementById("translationSelect").value;
-      if (type === "prayer") {
-        sendMessage(`Помоги составить искреннюю личную молитву (укажи в конце подходящий стих из перевода: ${translation}).`);
-      } else if (type === "daily") {
-        sendMessage(`Дай ободряющее Слово на каждый день: один точный стих из перевода "${translation}" и короткое тёплое размышление.`);
-      }
-    }
-
-    function onPhotoSelect(e) {
-      const file = e.target.files?.[0];
+    function onPhotoSelect(event) {
+      const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxSide = 720;
-          let w = img.width, h = img.height;
-          if (w > maxSide || h > maxSide) {
-            if (w >= h) { h = Math.round(h * maxSide / w); w = maxSide; }
-            else { w = Math.round(w * maxSide / h); h = maxSide; }
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-          attachedImage = canvas.toDataURL("image/jpeg", 0.78);
-          document.getElementById("previewImg").src = attachedImage;
-          document.getElementById("previewName").innerText = file.name || "Фото готово";
-          document.getElementById("previewBar").classList.add("show");
-        };
-        img.src = ev.target.result;
+      reader.onload = (e) => {
+        attachedImage = e.target.result;
+        document.getElementById("previewImg").src = attachedImage;
+        document.getElementById("previewBar").style.display = "flex";
       };
       reader.readAsDataURL(file);
-      e.target.value = "";
     }
 
     function clearPhoto() {
       attachedImage = null;
-      document.getElementById("previewBar").classList.remove("show");
+      document.getElementById("photoInput").value = "";
+      document.getElementById("previewBar").style.display = "none";
     }
 
     function toggleVoice() {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
-        alert("Голосовой ввод не поддерживается в этом браузере. Попробуй Chrome.");
+        alert("Голосовой ввод не поддерживается в этом браузере.");
         return;
       }
-      const btn = document.getElementById("micBtn");
       if (isRecording && recognition) {
         recognition.stop();
         return;
       }
       recognition = new SpeechRecognition();
+      const tr = document.getElementById("translationSelect").value;
+      recognition.lang = tr === "UKR" ? "uk-UA" : (tr === "KJV" || tr === "ESV" ? "en-US" : "ru-RU");
       recognition.interimResults = false;
-      recognition.lang = navigator.language || "ru-RU";
       recognition.onstart = () => {
         isRecording = true;
-        btn.classList.add("recording");
+        document.getElementById("micBtn").classList.add("recording");
+      };
+      recognition.onresult = (e) => {
+        document.getElementById("msgInput").value = e.results[0][0].transcript;
       };
       recognition.onend = () => {
         isRecording = false;
-        btn.classList.remove("recording");
-      };
-      recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        const input = document.getElementById("msgInput");
-        input.value = (input.value ? input.value + " " : "") + transcript;
+        document.getElementById("micBtn").classList.remove("recording");
       };
       recognition.start();
     }
 
-    async function sendMessage(presetText = null) {
-      const input = document.getElementById("msgInput");
-      const text = (presetText ?? input.value).trim();
-      const image = attachedImage;
+    function quickAsk(type) {
+      const select = document.getElementById("translationSelect");
+      const trName = select.options[select.selectedIndex].text;
+      if (type === "prayer") {
+        sendMessage(`Составь короткую тёплую личную молитву на сегодня (на основе перевода "${trName}").`);
+      } else {
+        sendMessage(`Дай ободряющее Слово на каждый день: один точный стих из перевода "${trName}" и короткое тёплое размышление.`);
+      }
+    }
 
-      if (!text && !image) return;
-      if (presetText === null) input.value = "";
+    async function sendMessage(overrideText = null, contextVerses = "") {
+      const input = document.getElementById("msgInput");
+      const text = overrideText !== null ? overrideText : input.value.trim();
+      const imgToSend = attachedImage;
+      if (!text && !imgToSend) return;
+
+      addMsg("user", text || "📷 Фото", imgToSend);
+      if (overrideText === null) input.value = "";
       clearPhoto();
 
-      addMsg("user", text || "📷 Фото", image);
-      const botSpan = addMsg("bot", "⏳ Думаю...");
-
+      const waitEl = addMsg("bot", "⏳ Думаю...");
       const translation = document.getElementById("translationSelect").value;
-      const useWebSearch = document.getElementById("webSearchCheck").checked;
+      const useWebSearch = document.getElementById("webSearch").checked;
 
       try {
         const res = await fetch(WORKER_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            text,
-            image,
-            translation,
-            useWebSearch
-          })
+          body: JSON.stringify({ text, image: imgToSend, translation, contextVerses, useWebSearch }),
         });
         const data = await res.json();
-        botSpan.innerText = data.reply || "Пустой ответ.";
+        waitEl.textContent = data.reply || "Пустой ответ от сервера.";
       } catch (err) {
-        botSpan.innerText = "⚠️ Ошибка связи с Cloudflare Worker. Проверь WORKER_URL.";
+        waitEl.textContent = "⚠️ Ошибка соединения: " + err.message;
       }
-      document.getElementById("chat").scrollTop = document.getElementById("chat").scrollHeight;
+    }
+
+    /* Логика встроенной читалки Библии */
+    function openBible() {
+      document.getElementById("bibleTranslationMirror").value = document.getElementById("translationSelect").value;
+      document.getElementById("bibleModal").classList.add("open");
+      if (!document.getElementById("bookSelect").options.length) {
+        populateBooks();
+      }
+      loadChapter();
+    }
+
+    function closeBible() {
+      document.getElementById("bibleModal").classList.remove("open");
+    }
+
+    function onTranslationChange() {
+      const val = document.getElementById("translationSelect").value;
+      document.getElementById("bibleTranslationMirror").value = val;
+      if (document.getElementById("bibleModal").classList.contains("open")) {
+        loadChapter();
+      }
+    }
+
+    function syncTranslation(val) {
+      document.getElementById("translationSelect").value = val;
+      loadChapter();
+    }
+
+    function switchTestament(t) {
+      currentTestament = t;
+      document.getElementById("tabOT").classList.toggle("active", t === "OT");
+      document.getElementById("tabNT").classList.toggle("active", t === "NT");
+      populateBooks();
+      loadChapter();
+    }
+
+    function populateBooks() {
+      const list = currentTestament === "OT" ? OT_BOOKS : NT_BOOKS;
+      const bookSelect = document.getElementById("bookSelect");
+      bookSelect.innerHTML = "";
+      list.forEach(([id, name, chapters]) => {
+        const opt = document.createElement("option");
+        opt.value = id;
+        opt.textContent = name;
+        opt.dataset.chapters = chapters;
+        bookSelect.appendChild(opt);
+      });
+      populateChapters();
+    }
+
+    function onBookChange() {
+      populateChapters();
+      loadChapter();
+    }
+
+    function populateChapters() {
+      const bookSelect = document.getElementById("bookSelect");
+      const maxCh = parseInt(bookSelect.options[bookSelect.selectedIndex]?.dataset.chapters || "1", 10);
+      const chSelect = document.getElementById("chapterSelect");
+      chSelect.innerHTML = "";
+      for (let i = 1; i <= maxCh; i++) {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = `Гл. ${i}`;
+        chSelect.appendChild(opt);
+      }
+    }
+
+    function changeChapter(delta) {
+      const chSelect = document.getElementById("chapterSelect");
+      const next = chSelect.selectedIndex + delta;
+      if (next >= 0 && next < chSelect.options.length) {
+        chSelect.selectedIndex = next;
+        loadChapter();
+      }
+    }
+
+    async function loadChapter() {
+      const tr = document.getElementById("translationSelect").value;
+      const apiTr = BOLLS_TRANSLATIONS[tr] || "SYNODAL";
+      const bookSelect = document.getElementById("bookSelect");
+      const bookId = bookSelect.value;
+      const bookName = bookSelect.options[bookSelect.selectedIndex]?.text || "";
+      const chapter = document.getElementById("chapterSelect").value || "1";
+      const content = document.getElementById("bibleContent");
+
+      content.innerHTML = "Загрузка текста...";
+      currentChapterRef = `${bookName}, глава ${chapter}`;
+
+      try {
+        const res = await fetch(`https://bolls.life/get-text/${apiTr}/${bookId}/${chapter}/`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const verses = await res.json();
+        if (!Array.isArray(verses) || !verses.length) {
+          content.innerHTML = "Для этого перевода текст главы временно недоступен.";
+          currentChapterText = "";
+          return;
+        }
+        content.innerHTML = "";
+        const plainLines = [];
+        verses.forEach((v) => {
+          const clean = String(v.text || "").replace(/<[^>]+>/g, "");
+          plainLines.push(`${v.verse}. ${clean}`);
+          const row = document.createElement("div");
+          row.className = "verse-row";
+          row.innerHTML = `<span class="verse-num">${v.verse}</span>${clean}`;
+          content.appendChild(row);
+        });
+        currentChapterText = plainLines.join("\n");
+        content.scrollTop = 0;
+      } catch (err) {
+        content.innerHTML = `Не удалось загрузить главу (${err.message}). Попробуй переключить перевод.`;
+        currentChapterText = "";
+      }
+    }
+
+    function askAboutChapter() {
+      if (!currentChapterText) {
+        closeBible();
+        sendMessage(`Расскажи кратко о содержании и смысле: ${currentChapterRef}.`);
+        return;
+      }
+      const trimmed = currentChapterText.slice(0, 3500);
+      closeBible();
+      sendMessage(`Объясни смысл этой главы (${currentChapterRef}) простыми словами.`, trimmed);
     }
   </script>
 </body>
