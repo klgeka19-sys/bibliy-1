@@ -554,7 +554,7 @@ async function loadChapter() {
   if (tr === "SYNODAL") {
     try {
       if (!synodalCache) {
-        const res = await fetch("./synodal.json");
+        const res = await fetch("./synod.json");
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const raw = await res.text();
 synodalCache = JSON.parse(raw.replace(/^\uFEFF/, ""));
