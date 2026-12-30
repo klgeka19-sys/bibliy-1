@@ -537,28 +537,63 @@
       }
     }
 
-    async function loadChapter() {
-      const tr = document.getElementById("translationSelect").value;
-      const apiTr = BOLLS_TRANSLATIONS[tr] || "SYNODAL";
-      const bookSelect = document.getElementById("bookSelect");
-      const bookId = bookSelect.value;
-      const bookName = bookSelect.options[bookSelect.selectedIndex]?.text || "";
-      const chapter = document.getElementById("chapterSelect").value || "1";
-      const content = document.getElementById("bibleContent");
+    let synodalCache = null;
 
-      content.innerHTML = "Загрузка текста...";
-      currentChapterRef = `${bookName}, глава ${chapter}`;
+async function loadChapter() {
+  const tr = document.getElementById("translationSelect").value;
+  const bookSelect = document.getElementById("bookSelect");
+  const bookId = parseInt(bookSelect.value, 10);
+  const bookName = bookSelect.options[bookSelect.selectedIndex]?.text || "";
+  const chapter = parseInt(document.getElementById("chapterSelect").value || "1", 10);
+  const content = document.getElementById("bibleContent");
 
-      try {
-        const res = await fetch(`https://bolls.life/get-text/${apiTr}/${bookId}/${chapter}/`);
+  content.innerHTML = "Загрузка текста...";
+  currentChapterRef = `${bookName}, глава ${chapter}`;
+
+  // Если выбран Синодальный — грузим из своего локального файла synodal.json
+  if (tr === "SYNODAL") {
+    try {
+      if (!synodalCache) {
+        const res = await fetch("./synodal.json");
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const verses = await res.json();
-        if (!Array.isArray(verses) || !verses.length) {
-          content.innerHTML = "Для этого перевода текст главы временно недоступен.";
-          currentChapterText = "";
-          return;
-        }
-        content.innerHTML = "";
+        synodalCache = await res.json();
+      }
+      const bookData = synodalCache[bookId - 1];
+      const verses = bookData?.chapters?.[chapter - 1];
+      if (!Array.isArray(verses) || !verses.length) {
+        content.innerHTML = "Глава не найдена в файле.";
+        currentChapterText = "";
+        return;
+      }
+      content.innerHTML = "";
+      const plainLines = [];
+      verses.forEach((text, i) => {
+        const clean = String(text || "").trim();
+        plainLines.push(`${i + 1}. ${clean}`);
+        const p = document.createElement("p");
+        p.innerHTML = `<b>${i + 1}</b> ${clean}`;
+        content.appendChild(p);
+      });
+      currentChapterText = plainLines.join("\n");
+      return;
+    } catch (err) {
+      content.innerHTML = "Ошибка загрузки локального файла synodal.json.";
+      return;
+    }
+  }
+
+  // Для всех остальных переводов — как раньше, через bolls.life
+  const apiTr = BOLLS_TRANSLATIONS[tr] || "SYNODAL";
+  try {
+    const res = await fetch(`https://bolls.life/get-text/${apiTr}/${bookId}/${chapter}/`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const verses = await res.json();
+    if (!Array.isArray(verses) || !verses.length) {
+      content.innerHTML = "Для этого перевода текст главы временно недоступен.";
+      currentChapterText = "";
+      return;
+    }
+    content.innerHTML = "";
         const plainLines = [];
         verses.forEach((v) => {
           const clean = String(v.text || "").replace(/<[^>]+>/g, "");
