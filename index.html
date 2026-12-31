@@ -559,7 +559,15 @@ async function loadChapter() {
         const raw = await res.text();
 synodalCache = JSON.parse(raw.replace(/^\uFEFF/, ""));
       }
-      const bookData = synodalCache[bookId - 1];
+      let idx = bookId - 1;
+      if (bookId === 17 || bookId === 27) {
+        content.innerHTML = "Эта книга (Есфирь / Даниил) временно отсутствует в локальном файле Синодального перевода.";
+        currentChapterText = "";
+        return;
+      }
+      if (bookId > 27) idx -= 2;
+      else if (bookId > 17) idx -= 1;
+      const bookData = synodalCache[idx];
       const verses = bookData?.chapters?.[chapter - 1];
       if (!Array.isArray(verses) || !verses.length) {
         content.innerHTML = "Глава не найдена в файле.";
